@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#083b2c">
+<title>Frame in Goa — HH Goa 2026 V7</title>
+<meta name="description" content="Create your HH Goa 2026 PFP Frame or Builder ID.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="shell">
+<header class="hero">
+  <div class="date">GOA, INDIA · 28–31 OCT 2026</div>
+  <div class="brand"><span>HACKER</span><b>गोवा</b><span>HOUSE</span></div>
+  <p>Drop a photo. Get your HH Goa 2026 PFP or Builder ID. Post it with <strong>#FrameInGoa</strong>.</p>
+</header>
+
+<nav class="tabs" aria-label="Output type">
+  <button class="tab active" data-mode="pfp">PFP FRAME</button>
+  <button class="tab" data-mode="builder">BUILDER ID</button>
+</nav>
+
+<section class="editor">
+  <label class="dropzone" id="dropzone" for="photoInput">
+    <span class="upload-icon">↑</span>
+    <span class="drop-title" id="dropTitle">PFP PHOTO — TAP TO CHANGE</span>
+    <span class="drop-help">JPG · PNG · WEBP · HEIC — any crop works</span>
+    <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
+  </label>
+
+  <div class="zoom-line"><span>ZOOM</span><output id="zoomValue">100%</output></div>
+  <input id="zoom" type="range" min="1" max="2.6" step=".01" value="1" aria-label="Photo zoom">
+
+  <button class="outline" id="centerBtn">✦ AUTO-CENTRE PHOTO</button>
+
+  <div class="fields hidden" id="builderFields">
+    <label>NAME<input id="nameInput" maxlength="40" placeholder="Your Name"></label>
+    <label>STACK / ROLE<input id="roleInput" maxlength="50" placeholder="Your Stack / Role"></label>
+    <label>CURRENTLY SHIPPING<input id="shippingInput" maxlength="70" placeholder="What you're building"></label>
+    <label>BUILDER CLASS<input id="classInput" maxlength="40" placeholder="Auto-generate from name"></label>
+  </div>
+
+  <div class="actions">
+    <button class="download" id="downloadBtn" disabled>DOWNLOAD</button>
+    <button class="share" id="shareBtn" disabled>SHARE</button>
+  </div>
+  <p class="privacy">● Everything renders on your device. No login, no photo upload to a server.</p>
+</section>
+
+<section class="preview-card">
+  <div class="preview-head"><span>LIVE PREVIEW</span><span id="status">WAITING FOR PHOTO</span></div>
+  <div class="stage">
+    <canvas id="canvas"></canvas>
+    <div class="empty"><div class="empty-logo">HH</div><b>YOUR GRAPHIC WILL APPEAR HERE</b><span>Upload a photo to start.</span></div>
+  </div>
+  <div class="hint">Drag the photo inside the preview to fine-tune its position.</div>
+</section>
+
+<footer><span>HH GOA 2026</span><span>BUILD · SHIP · REPEAT</span><strong>#FRAMEINGOA</strong></footer>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Builder Details — HH Goa 2026</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body{display:grid;place-items:center;min-height:100vh;padding:18px}.verify{width:min(520px,100%);background:#f8f0d9;border-radius:28px;padding:24px;box-shadow:0 12px 35px #0005;text-align:center}.check{width:74px;height:74px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;background:#e91b60;color:white;font-size:34px}.verify h1{margin:8px 0;color:#083b2c}.verify .tag{display:inline-block;margin:8px;padding:8px 13px;border-radius:99px;background:#083b2c;color:#ffc62f;font:700 11px "DM Mono",monospace}.row{text-align:left;margin-top:18px;padding:14px 16px;border:1px solid #28664f55;border-radius:15px;background:#fffaf0}.row small{display:block;color:#28664f;font:700 10px "DM Mono",monospace;letter-spacing:2px;margin-bottom:5px}.row strong{font-size:17px;color:#083b2c}.note{font-size:12px;color:#6d7d75;line-height:1.5;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="verify">
+<div class="check">✓</div>
+<div class="tag">HH GOA 2026</div>
+<h1>Builder ID Details</h1>
+<p id="id" class="tag">ID</p>
+<div id="details"></div>
+<p class="note">This page displays the details encoded in the Builder ID QR. It is not an official event credential unless the event organizer has independently issued the ID.</p>
+</main>
+<script>
+const p=new URLSearchParams(location.search);
+const id=p.get("id")||"UNKNOWN";
+const name=p.get("name")||"Builder";
+const role=p.get("role")||"—";
+const project=p.get("shipping")||"—";
+const cls=p.get("class")||"—";
+document.getElementById("id").textContent=id;
+const data=[["NAME",name],["STACK / ROLE",role],["CURRENTLY SHIPPING",project],["BUILDER CLASS",cls]];
+document.getElementById("details").innerHTML=data.map(x=>`<div class="row"><small>${x[0]}</small><strong>${escapeHtml(x[1])}</strong></div>`).join("");
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[c]))}
+</script>
+</body>
+</html>
